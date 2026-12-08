@@ -22,9 +22,35 @@ Copy-Item .env.example .env
 
 The setup script prints a randomly generated administrator password for `admin@ojt.local`. Save it privately and change it through User accounts. It will not overwrite an existing account. For local default XAMPP, `.env` contains DB_HOST=127.0.0.1, DB_PORT=3306, DB_NAME=ojt_manager, DB_USER=root, DB_PASSWORD= (blank). Adjust if your setup differs. Never publish root credentials or real `.env`.
 
-## 3. Check and run
+## 3. Check and run — required before opening the website
 
-From the project folder in the VS Code PowerShell terminal:
+**Important:** Internova is a PHP and MySQL application. Every user running a local copy on their laptop must start the PHP server before opening the website. Opening a PHP file directly, using VS Code Live Server, or opening localhost without the correct server may result in a 404 or connection error.
+
+1. Start MySQL in XAMPP (and Apache if you need phpMyAdmin). Complete the existing or fresh database setup above first.
+2. Open the main project folder containing this README and the `backend` folder in VS Code. Select Terminal → New Terminal (PowerShell).
+3. If PHP is available on PATH, verify the installation and run the checks:
+
+```powershell
+php -v
+php backend/check.php
+php tests/smoke.php
+```
+
+4. Start the PHP server using the following command (recommended when `backend/public` exists):
+
+```powershell
+php -d upload_max_filesize=5M -d post_max_size=8M -S 127.0.0.1:8000 -t backend/public backend/index.php
+```
+
+If your local project copy does not have a `backend/public` folder, you can use the following local-development command from the main project folder instead:
+
+```powershell
+php -S 127.0.0.1:8000 -t backend backend/index.php
+```
+
+The `backend/index.php` argument is the application's router. Do not omit it. The fallback command uses a broader document root and PHP's default upload limits; use the recommended public document root for the intended setup. Never expose the development server to the internet.
+
+If PHP is not on PATH and XAMPP is installed at `C:\xampp`, use these commands instead for the recommended setup:
 
 ```powershell
 & 'C:\xampp\php\php.exe' backend/check.php
@@ -32,9 +58,13 @@ From the project folder in the VS Code PowerShell terminal:
 & 'C:\xampp\php\php.exe' -d upload_max_filesize=5M -d post_max_size=8M -S 127.0.0.1:8000 -t backend/public backend/index.php
 ```
 
-Visit http://127.0.0.1:8000/ and press Ctrl+F5 after upgrading. Leave this terminal running. Use Ctrl+C to stop. If XAMPP is elsewhere, substitute its PHP path. If PHP is on PATH, use `php`. Do not use the VS Code Live Server extension; PHP must execute. Apache is for phpMyAdmin in this local setup, not the application port.
+If XAMPP is installed elsewhere, substitute its PHP path. If using the fallback command, substitute the same PHP executable path for `php` as needed.
+
+5. Once the terminal reports that the PHP development server has started, open http://127.0.0.1:8000/ in your browser. Press Ctrl+F5 after upgrading. Keep the terminal and MySQL running while using Internova. Use Ctrl+C to stop the server. Apache is for phpMyAdmin in this local setup, not the application port.
 
 `check.php` checks PHP extensions, database connectivity, all required tables, active admin and writable private storage. A failure means fix the environment before proceeding. `tests/smoke.php` checks basic authorization, CSRF, password hashing and the native PDF fallback (not integration tests).
+
+**For other laptops:** Each laptop running a downloaded or cloned copy must complete its own local PHP and database setup and start its own server. The localhost address is not a shared public website. A shared online website requires separate PHP/MySQL hosting and production configuration.
 
 ## 4. FPDF library (recommended for the extra-credit reporting engine)
 
