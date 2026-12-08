@@ -1,0 +1,10 @@
+.env
+/storage/*
+!/storage/.gitkeep
+/vendor/
+/node_modules/
+*.log
+/.env.*
+!/.env.example
+*.sql.bak
+*.dump
