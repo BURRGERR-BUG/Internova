@@ -65,22 +65,9 @@ Database-backed fixed-window rate limits: 120 API requests/minute per account+IP
 
 Security includes server-side role checks, record scoping, CSRF headers, escaped text, bcrypt, prepared PDO, private PDF storage and file MIME/signature/size validation. PDF checks are not antivirus scanning. Production requires HTTPS, server configuration with only backend/public exposed and routing through backend/index.php, restricted storage, least-privilege DB credentials, backups and security review. Do not expose the development server or private records to the internet.
 
-## 7. Git / submission
 
-Create a GitHub/GitLab repository. If you already have Git, preserve its history; do not reinitialize unnecessarily. Otherwise:
 
-```powershell
-git init
-git add .
-git status
-git commit -m "Implement Internova internship and capstone tracking"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-git push -u origin main
-```
 
-Use your actual URL. Review staged files: `.env`, private reports, backups and credentials must never be published. Commit later genuine development/testing changes separately. Submit the repository link before your instructor's Sprint 4 deadline. This package is not automatically uploaded or deployed.
-
-## 8. Validation status
+## 7. Validation status
 
 PHP and JavaScript syntax checked; PHP smoke checks passed; native multipage PDF verified with PDF tools. Browser interface tested with mock JSON: all three roles, filter response rendering, milestone dialogs, report links, mobile Offcanvas, Toast and responsive widths 375/768/1200. No live MySQL driver/server or FPDF package was available in the creation environment; database writes, actual authorization endpoints, rate-limit SQL, installed FPDF and live Chart.js must be verified in your local XAMPP environment. Follow `docs/TEST_PLAN.md`. Example screenshots use illustrative records, not your data. No claim of full integration success or guaranteed grade is made.
