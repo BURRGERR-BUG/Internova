@@ -8,3 +8,5 @@
 !/.env.example
 *.sql.bak
 *.dump
+APP_URL=http://127.0.0.1:8000
+MAIL_FROM=your-email@gmail.com

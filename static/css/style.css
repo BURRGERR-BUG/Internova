@@ -3,6 +3,25 @@
 body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--paper);font-size:14px}
 a{color:var(--green)}
 button{cursor:pointer}
+
+.forgot-password-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    margin-bottom: 15px;
+}
+
+.forgot-password-row a {
+    color: #5B3CC4;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-password-row a:hover {
+    text-decoration: underline;
+}
+
 h1,h2,h3,p{margin-top:0}
 h1{font-size:28px;font-weight:750;margin:4px 0 0}
 h2{font-size:26px;font-weight:750}
